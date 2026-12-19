@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>task-report — LaTeX Macros for Task & Status Reports</title>
-  <meta name="description" content="MIT-licensed LaTeX macros using color boxes and visual status indicators for structured task and project reporting.">
+  <title>task-report — Color-Coded Task &amp; Status Reports for LaTeX</title>
+  <meta name="description" content="LaTeX package built on tcolorbox for structured task reporting with color-coded statuses, automatic task lists, custom states, and full localization.">
   <meta name="author" content="Geraldo Xexéo">
   <meta name="theme-color" content="#0F766E">
+  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/task-report/">
+  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/task-report/pt/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -15,47 +17,197 @@
     <div class="wrap nav">
       <a class="nav-brand" href="./"><img src="assets/logo.svg" alt="task-report"></a>
       <nav class="nav-links">
-        <a href="#features">Features</a><a href="#repo">Repository</a>
-        <a class="nav-gh" href="https://github.com/xexeo/task-report">GitHub ↗</a>
+        <a href="#features">Features</a>
+        <a href="#examples">Examples</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/xexeo/task-report" target="_blank" rel="noopener">GitHub ↗</a>
+        <span class="lang-switch" aria-label="Language">
+          <a href="./" aria-current="page"><span class="flag flag-us"></span>EN</a>
+          <a href="pt/"><span class="flag flag-br"></span>PT-BR</a>
+        </span>
       </nav>
     </div>
   </header>
+
   <main>
     <section class="hero">
       <div class="wrap">
         <img class="hero-logo" src="assets/logo.svg" alt="task-report">
-        <h1>Structured, colorful <em>task reports in LaTeX</em>.</h1>
-        <p class="lead">Lightweight MIT-licensed LaTeX macros with color-coded boxes and status blocks for reporting project milestones, lab deliverables, and course tasks.</p>
-        <div class="badges"><span class="badge">LaTeX Macros</span><span class="badge">Color Boxes</span><span class="badge">MIT License</span></div>
-        <div class="cta-row"><a class="btn btn-primary" href="https://github.com/xexeo/task-report">View on GitHub ↗</a></div>
+        <div class="badges">
+          <span class="badge">v0.8</span>
+          <span class="badge neutral">LaTeX / tcolorbox</span>
+          <span class="badge neutral">LPPL 1.3c</span>
+        </div>
+        <h1>Structured, color-coded <em>task reports in LaTeX</em>.</h1>
+        <p class="lead">Track deliverables, research milestones, due dates, owners, and rationales with crisp <code>tcolorbox</code> status cards, hyperlinked task lists, and full multi-language customization.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="task-report.pdf">Manual (PDF)</a>
+          <a class="btn btn-secondary" href="https://github.com/xexeo/task-report" target="_blank" rel="noopener">Source on GitHub ↗</a>
+        </div>
       </div>
     </section>
-    
-<section id="features">
-  <div class="wrap">
-    <h2>Highlights</h2>
-    <div class="grid-3">
-      <article class="card"><h3>Visual Status Boxes</h3><p>Highlight progress, blockers, owners, and deliverables with crisp colored boxes.</p></article>
-      <article class="card"><h3>Zero Friction</h3><p>Drop directly into existing LaTeX reports alongside <code>coop-writing</code>.</p></article>
-      <article class="card"><h3>MIT Licensed</h3><p>Free to use, adapt, and embed in academic or industry reporting templates.</p></article>
-    </div>
-  </div>
-</section>
+
+    <section id="features">
+      <div class="wrap">
+        <h2 class="sec-title">Built for project, lab, and advising reports</h2>
+        <p class="sec-sub">Works cleanly alongside <code>coop-writing</code>, <code>memoir</code>, and <code>coppe</code> thesis/report classes.</p>
+        <div class="grid-3">
+          <article class="card">
+            <span class="pill-tag">States</span>
+            <h3>6 Built-in Status Colors</h3>
+            <p>Color-codes every task card automatically by status, plus custom states via <code>\traddstatecolor</code>.</p>
+            <div class="state-strip">
+              <span class="state-dot"><i style="background:#dc2626"></i>todo</span>
+              <span class="state-dot"><i style="background:#ca8a04"></i>doing</span>
+              <span class="state-dot"><i style="background:#0891b2"></i>tocheck</span>
+              <span class="state-dot"><i style="background:#2563eb"></i>checking</span>
+              <span class="state-dot"><i style="background:#16a34a"></i>done</span>
+            </div>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Navigation</span>
+            <h3>Automatic List of Tasks</h3>
+            <p>Drop <code>\listoftasks</code> anywhere to generate a hyperlinked summary index of all tasks with optional numbering (<code>[showtasknumbers]</code>).</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">i18n</span>
+            <h3>Full Localization</h3>
+            <p>Rename all 7 field labels, the task prefix, and the list heading in one call via <code>\trsetfieldsnames</code>, <code>\trsettitlelabel</code>, and <code>\trsettasklisttitle</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="examples">
+      <div class="wrap">
+        <h2 class="sec-title">Rendered LaTeX examples</h2>
+        <p class="sec-sub">Real pages compiled with LuaLaTeX using <code>task-report.sty</code>. Click any page to zoom.</p>
+
+        <div class="ex-stack">
+          <article class="ex-card">
+            <div class="ex-head">
+              <span class="pill-tag">Status Cards · English</span>
+              <h3>Sprint report with color-coded task boxes</h3>
+              <p>Empty fields are omitted automatically; the 9th argument renders inside the dashed lower compartment.</p>
+            </div>
+            <div class="ex-split">
+              <div class="paper-frame">
+                <img src="assets/ex-states-en.png" alt="Rendered task-report cards for done, doing, and todo states" data-zoom>
+                <div class="paper-cap">Click image to enlarge</div>
+              </div>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button">Copy</button>
+<pre><code>\usepackage[showtasknumbers]{task-report}
+\trsettitlelabel{Task}
+
+\trtask[done]{Deploy OAuth2 Gateway}{2026-03-10}{2026-03-02}
+  {Lead Architect}{Backend Team}
+  {Replace legacy token middleware}{2026-03-09}
+  {All integration tests passed in staging.}
+
+\trtask[doing]{Benchmark Vector Index}{2026-03-18}{2026-03-11}
+  {Research Lead}{Data Team}
+  {Validate p95 latency below 40 ms}{}
+  {Evaluating HNSW parameters; preliminary p95 is 34 ms.}
+
+\trtask[todo]{Publish Reproducibility Package}{2026-03-25}{2026-03-12}
+  {Advisor}{PhD Candidate}
+  {Required for camera-ready artifact evaluation}{}
+  {Prepare Docker image, checksums, and README scripts.}</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-head">
+              <span class="pill-tag">Index &amp; Review Queue</span>
+              <h3>Automatic <code>\listoftasks</code> with cyan &amp; blue review states</h3>
+              <p>Generates a clickable Table of Tasks powered by <code>tocloft</code> and <code>hyperref</code>.</p>
+            </div>
+            <div class="ex-split">
+              <div class="paper-frame">
+                <img src="assets/ex-list-en.png" alt="Rendered List of Tasks with tocheck and checking boxes" data-zoom>
+                <div class="paper-cap">Click image to enlarge</div>
+              </div>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button">Copy</button>
+<pre><code>\listoftasks
+\section{Review Queue}
+
+\trtask[tocheck]{Verify BibLaTeX DOIs}{2026-03-20}{2026-03-14}
+  {Advisor}{M.Sc. Student}
+  {Ensure every reference matches doi.org}{}
+  {Run automated CSL-JSON validation across all 42 entries.}
+
+\trtask[checking]{Audit Accessibility Contrast}{2026-03-22}{2026-03-15}
+  {QA Lead}{Frontend Team}
+  {WCAG 2.1 AA compliance}{}
+  {Checking contrast ratios on navigation and captions.}</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-head">
+              <span class="pill-tag">Localization &amp; Custom States · PT-BR</span>
+              <h3>Portuguese labels + custom <code>bloqueada</code> state</h3>
+              <p>Translates all field names and registers a custom violet status with <code>\traddstatecolor{bloqueada}{violet}</code>.</p>
+            </div>
+            <div class="ex-split">
+              <div class="paper-frame">
+                <img src="assets/ex-pt-br.png" alt="Rendered Portuguese task-report page with custom violet blocked state" data-zoom>
+                <div class="paper-cap">Click image to enlarge</div>
+              </div>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button">Copy</button>
+<pre><code>\usepackage[brazil]{babel}
+\usepackage[showtasknumbers]{task-report}
+\trsetfieldsnames{Estado}{Prazo}{Atribuída em}{De}{Para}{Concluída em}{Justificativa}
+\trsettitlelabel{Tarefa}
+\trsettasklisttitle{Lista de Tarefas}
+\traddstatecolor{bloqueada}{violet}
+
+\trtask[bloqueada]{Coletar Dados na Escola Parceira}{28/03/2026}{10/03/2026}
+  {Coordenador}{Equipe LUDES}
+  {Aplicação do jogo sério em turma piloto}{}
+  {Aguardando parecer final do Comitê de Ética (CEP).}</code></pre>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <h2 class="sec-title">Installation &amp; quick start</h2>
+        <p class="sec-sub">Copy <code>task-report.sty</code> into your project (or extract it via <code>latex task-report.ins</code>). Requires <code>tcolorbox</code>, <code>etoolbox</code>, <code>tocloft</code>, and <code>hyperref</code>.</p>
+        <div class="code-wrap">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>\usepackage[showtasknumbers]{task-report}
+% Optional: \usepackage[showtasknumbers,toclofttitles]{task-report}</code></pre>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div class="footer-brand">
-        <img src="assets/logo.svg" alt="task-report">
-        <p>© 2026 <a href="https://xexeo.net">Geraldo Xexéo</a> · Programa de Engenharia de Sistemas e Computação, COPPE, Universidade Federal do Rio de Janeiro.</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/xexeo/task-report">GitHub ↗</a>
-        <a href="https://xexeo.github.io/">Hub Geraldo Xexéo ↗</a>
-        <a href="https://xexeo.net">xexeo.net ↗</a>
-      </div>
-    </div>
-  </footer>
-  
+
+  <div class="lightbox" id="lightbox" aria-hidden="true"><img src="" alt="Zoomed preview"></div>
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var code = btn.parentElement.querySelector('pre code').innerText;
+        navigator.clipboard.writeText(code).then(function () {
+          var old = btn.textContent; btn.textContent = 'Copied!';
+          setTimeout(function () { btn.textContent = old; }, 1400);
+        });
+      });
+    });
+    var lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
+    document.querySelectorAll('[data-zoom]').forEach(function (img) {
+      img.addEventListener('click', function () { lbImg.src = img.src; lb.classList.add('open'); });
+    });
+    lb.addEventListener('click', function () { lb.classList.remove('open'); });
+  </script>
   <script src="https://xexeo.github.io/assets/header.js" defer></script>
   <script src="https://xexeo.github.io/assets/footer.js" defer></script>
 </body>
